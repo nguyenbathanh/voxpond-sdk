@@ -1,6 +1,6 @@
 {
   "name": "voxpond",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript client for the Voxpond API: reviews, comments, details, and prices from Google Maps, Shopee, Lazada, Booking.com, Agoda, TikTok, Instagram, and more as JSON.",
   "license": "MIT",
   "type": "module",
@@ -41,8 +41,8 @@
   "homepage": "https://voxpond.com/docs/sdks",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/voxpond/voxpond-sdk.git",
+    "url": "git+https://github.com/nguyenbathanh/voxpond-sdk.git",
     "directory": "packages/js"
   },
-  "bugs": "https://github.com/voxpond/voxpond-sdk/issues"
+  "bugs": "https://github.com/nguyenbathanh/voxpond-sdk/issues"
 }

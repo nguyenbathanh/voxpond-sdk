@@ -81,6 +81,6 @@ Pass `{ signal }` as the last argument of any method to cancel it.
 
 - [API docs](https://voxpond.com/docs) and [OpenAPI document](https://voxpond.com/openapi.json)
 - [Pricing](https://voxpond.com/pricing)
-- [Source](https://github.com/voxpond/voxpond-sdk/tree/main/packages/js)
+- [Source](https://github.com/nguyenbathanh/voxpond-sdk/tree/main/packages/js)
 
 MIT license.

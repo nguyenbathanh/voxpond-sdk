@@ -20,7 +20,7 @@
 | Booking.com | reviews, details |
 | Expedia | reviews, details |
 | Agoda | reviews, details |
-| Airbnb | reviews, details |
+| Airbnb | reviews |
 | TripAdvisor | reviews, details |
 | G2 | reviews, details |
 | Shopee Vietnam | reviews, details, price |

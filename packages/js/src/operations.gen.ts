@@ -1087,27 +1087,6 @@ export const operations: readonly Operation[] = [
     ]
   },
   {
-    "provider": "airbnb",
-    "providerName": "Airbnb",
-    "resource": "details",
-    "path": "/api/details/airbnb",
-    "operationId": "getAirbnbDetails",
-    "summary": "Get Airbnb listing details",
-    "docsUrl": "https://voxpond.com/docs/providers/airbnb",
-    "paging": "none",
-    "listKey": null,
-    "params": [
-      {
-        "name": "id",
-        "required": true,
-        "description": "Required. Same forms as the reviews endpoint `id`.",
-        "schema": {
-          "type": "string"
-        }
-      }
-    ]
-  },
-  {
     "provider": "tripadvisor",
     "providerName": "TripAdvisor",
     "resource": "reviews",

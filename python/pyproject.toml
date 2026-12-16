@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "voxpond"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python client for the Voxpond API: reviews, comments, details, and prices from Google Maps, Shopee, Lazada, Booking.com, Agoda, TikTok, Instagram, and more as JSON."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -34,8 +34,8 @@ classifiers = [
 [project.urls]
 Homepage = "https://voxpond.com"
 Documentation = "https://voxpond.com/docs/sdks"
-Source = "https://github.com/voxpond/voxpond-sdk"
-Issues = "https://github.com/voxpond/voxpond-sdk/issues"
+Source = "https://github.com/nguyenbathanh/voxpond-sdk"
+Issues = "https://github.com/nguyenbathanh/voxpond-sdk/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/voxpond"]

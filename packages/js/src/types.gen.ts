@@ -600,23 +600,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/details/airbnb": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Airbnb listing details */
-        get: operations["getAirbnbDetails"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/reviews/tripadvisor": {
         parameters: {
             query?: never;
@@ -769,29 +752,6 @@ export interface components {
             veryGood: number;
             good: number;
             belowExpectation: number;
-        };
-        AirbnbDetailsResponse: {
-            listingDetails: {
-                id: string;
-                name: string;
-                url: string;
-            };
-            totals: {
-                reviewCount: number | null;
-                averageRating: string | null;
-                categoryRatings: {
-                    cleanliness: string | null;
-                    accuracy: string | null;
-                    checkIn: string | null;
-                    communication: string | null;
-                    location: string | null;
-                    value: string | null;
-                };
-                ratingDistribution: {
-                    stars: number;
-                    percentage: number | null;
-                }[] | null;
-            };
         };
         AirbnbReview: {
             id: string;
@@ -2888,43 +2848,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AirbnbReviewsResponse"];
-                };
-            };
-            400: components["responses"]["InvalidRequest"];
-            401: components["responses"]["Unauthorized"];
-            403: components["responses"]["Forbidden"];
-            404: components["responses"]["NotFound"];
-            429: components["responses"]["RateLimitExceeded"];
-            500: components["responses"]["ServerErrorOrBadGateway"];
-            503: components["responses"]["ServiceUnavailableOrTimeout"];
-        };
-    };
-    getAirbnbDetails: {
-        parameters: {
-            query: {
-                /** @description Required. Same forms as the reviews endpoint `id`. */
-                id: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /**
-             * @description **Details response fields**
-             *
-             *     | Field | Meaning |
-             *     | --- | --- |
-             *     | `listingDetails` | Listing ID as a string, original listing name when available, and canonical `https://www.airbnb.com/rooms/<id>` URL. |
-             *     | `totals` | `reviewCount` and `averageRating` as Airbnb reports them for the listing. `categoryRatings` contains `cleanliness`, `accuracy`, `checkIn`, `communication`, `location`, and `value`. `ratingDistribution` lists stars with Airbnb's percentages on a 0-100 scale, not counts. |
-             */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AirbnbDetailsResponse"];
                 };
             };
             400: components["responses"]["InvalidRequest"];

@@ -2,7 +2,7 @@ import { McpServer } from '@modelcontextprotocol/server'
 import { Voxpond } from 'voxpond'
 import { registerTools } from './tools.js'
 
-export const VERSION = '0.1.0'
+export const VERSION = '0.1.1'
 
 const instructions = [
   'Voxpond reads public reviews, comments, posts, details, and prices from platforms such as Google Maps, Shopee, Lazada, Booking.com, Agoda, TikTok, Instagram, and Facebook.',

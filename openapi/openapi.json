@@ -110,7 +110,7 @@
     },
     {
       "name": "Airbnb",
-      "description": "Airbnb reviews and listing details",
+      "description": "Airbnb reviews",
       "externalDocs": {
         "url": "https://voxpond.com/docs/providers/airbnb"
       }
@@ -1961,7 +1961,7 @@
                           "reviewerAvatar": null
                         }
                       ],
-                      "nextCursor": "CAESBkVnSUlDZw"
+                      "nextCursor": "Q0FFU0JrVm5TVWxEWnc"
                     }
                   }
                 }
@@ -3371,108 +3371,6 @@
         }
       }
     },
-    "/api/details/airbnb": {
-      "get": {
-        "operationId": "getAirbnbDetails",
-        "tags": [
-          "Airbnb"
-        ],
-        "summary": "Get Airbnb listing details",
-        "externalDocs": {
-          "url": "https://voxpond.com/docs/providers/airbnb"
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "description": "Required. Same forms as the reviews endpoint `id`.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "**Details response fields**\n\n| Field | Meaning |\n| --- | --- |\n| `listingDetails` | Listing ID as a string, original listing name when available, and canonical `https://www.airbnb.com/rooms/<id>` URL. |\n| `totals` | `reviewCount` and `averageRating` as Airbnb reports them for the listing. `categoryRatings` contains `cleanliness`, `accuracy`, `checkIn`, `communication`, `location`, and `value`. `ratingDistribution` lists stars with Airbnb's percentages on a 0-100 scale, not counts. |",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AirbnbDetailsResponse"
-                },
-                "examples": {
-                  "example1": {
-                    "summary": "Details request (replace YOUR_API_TOKEN)",
-                    "value": {
-                      "listingDetails": {
-                        "id": "1383323344106729749",
-                        "name": "Example two-bedroom apartment",
-                        "url": "https://www.airbnb.com/rooms/1383323344106729749"
-                      },
-                      "totals": {
-                        "reviewCount": 40,
-                        "averageRating": "4.9",
-                        "categoryRatings": {
-                          "cleanliness": "5.0",
-                          "accuracy": "4.9",
-                          "checkIn": "5.0",
-                          "communication": "5.0",
-                          "location": "4.8",
-                          "value": "4.9"
-                        },
-                        "ratingDistribution": [
-                          {
-                            "stars": 5,
-                            "percentage": 90
-                          },
-                          {
-                            "stars": 4,
-                            "percentage": 10
-                          },
-                          {
-                            "stars": 3,
-                            "percentage": 0
-                          },
-                          {
-                            "stars": 2,
-                            "percentage": 0
-                          },
-                          {
-                            "stars": 1,
-                            "percentage": 0
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/InvalidRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          },
-          "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
-          },
-          "500": {
-            "$ref": "#/components/responses/ServerErrorOrBadGateway"
-          },
-          "503": {
-            "$ref": "#/components/responses/ServiceUnavailableOrTimeout"
-          }
-        }
-      }
-    },
     "/api/reviews/tripadvisor": {
       "get": {
         "operationId": "getTripadvisorReviews",
@@ -4257,134 +4155,6 @@
           "veryGood",
           "good",
           "belowExpectation"
-        ]
-      },
-      "AirbnbDetailsResponse": {
-        "type": "object",
-        "properties": {
-          "listingDetails": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "url": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "url"
-            ]
-          },
-          "totals": {
-            "type": "object",
-            "properties": {
-              "reviewCount": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "averageRating": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "categoryRatings": {
-                "type": "object",
-                "properties": {
-                  "cleanliness": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "accuracy": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "checkIn": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "communication": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "location": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "value": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  }
-                },
-                "required": [
-                  "cleanliness",
-                  "accuracy",
-                  "checkIn",
-                  "communication",
-                  "location",
-                  "value"
-                ]
-              },
-              "ratingDistribution": {
-                "anyOf": [
-                  {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "stars": {
-                          "type": "number"
-                        },
-                        "percentage": {
-                          "type": [
-                            "number",
-                            "null"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "stars",
-                        "percentage"
-                      ]
-                    }
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              }
-            },
-            "required": [
-              "reviewCount",
-              "averageRating",
-              "categoryRatings",
-              "ratingDistribution"
-            ]
-          }
-        },
-        "required": [
-          "listingDetails",
-          "totals"
         ]
       },
       "AirbnbReview": {

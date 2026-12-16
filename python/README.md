@@ -77,6 +77,6 @@ Use the client as a context manager, `with Voxpond("YOUR_API_TOKEN") as client:`
 
 - [API docs](https://voxpond.com/docs) and [OpenAPI document](https://voxpond.com/openapi.json)
 - [Pricing](https://voxpond.com/pricing)
-- [Source](https://github.com/voxpond/voxpond-sdk/tree/main/python)
+- [Source](https://github.com/nguyenbathanh/voxpond-sdk/tree/main/python)
 
 MIT license.

@@ -104,6 +104,6 @@ Each successful `get_*` call uses one credit from your Voxpond account, and retu
 
 - [MCP setup docs](https://voxpond.com/docs/mcp)
 - [API docs](https://voxpond.com/docs)
-- [Source](https://github.com/voxpond/voxpond-sdk/tree/main/packages/mcp)
+- [Source](https://github.com/nguyenbathanh/voxpond-sdk/tree/main/packages/mcp)
 
 MIT license.
