@@ -1,0 +1,23 @@
+{
+  "name": "voxpond-sdk",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/js",
+    "packages/mcp"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "npm run build --workspace voxpond && npm run build --workspace voxpond-mcp",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "openapi-to-postmanv2": "^6.4.6",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

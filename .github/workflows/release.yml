@@ -1,0 +1,50 @@
+name: Release
+
+# Tags publish one package each: js-v0.1.0, mcp-v0.1.0, python-v0.1.0.
+# npm and PyPI use trusted publishing, so no tokens are stored here. Set up a
+# trusted publisher for this repository and workflow on npmjs.com (for both
+# npm packages) and on pypi.org before the first tag.
+on:
+  push:
+    tags: ['js-v*', 'mcp-v*', 'python-v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    if: startsWith(github.ref_name, 'js-v') || startsWith(github.ref_name, 'mcp-v')
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5 or later.
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm run build
+      - name: Publish voxpond
+        if: startsWith(github.ref_name, 'js-v')
+        run: npm publish --workspace voxpond --access public
+      - name: Publish voxpond-mcp
+        if: startsWith(github.ref_name, 'mcp-v')
+        run: npm publish --workspace voxpond-mcp --access public
+
+  pypi:
+    if: startsWith(github.ref_name, 'python-v')
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build
+      - run: python -m build python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist/

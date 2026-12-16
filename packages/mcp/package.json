@@ -1,0 +1,47 @@
+{
+  "name": "voxpond-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.voxpond/voxpond-mcp",
+  "description": "MCP server for the Voxpond API: read reviews, comments, details, and prices from Google Maps, Shopee, Lazada, Booking.com, Agoda, TikTok, Instagram, and more in Claude, Cursor, and VS Code.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "voxpond-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "voxpond": "^0.1.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "voxpond",
+    "reviews",
+    "google-maps-reviews",
+    "shopee",
+    "lazada",
+    "tiktok-comments",
+    "claude",
+    "cursor"
+  ],
+  "homepage": "https://voxpond.com/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/voxpond/voxpond-sdk.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/voxpond/voxpond-sdk/issues"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voxpond/voxpond-mcp",
+  "title": "Voxpond",
+  "description": "Reviews, comments, and prices from Google Maps, Shopee, Lazada, Booking.com, TikTok, and more.",
+  "websiteUrl": "https://voxpond.com/docs/mcp",
+  "repository": {
+    "url": "https://github.com/voxpond/voxpond-sdk",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "voxpond-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VOXPOND_API_TOKEN",
+          "description": "Voxpond API token from https://voxpond.com/dashboard",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
