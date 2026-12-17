@@ -1,6 +1,6 @@
 {
   "name": "voxpond-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "io.github.nguyenbathanh/voxpond-mcp",
   "description": "MCP server for the Voxpond API: read reviews, comments, details, and prices from Google Maps, Shopee, Lazada, Booking.com, Agoda, TikTok, Instagram, and more in Claude, Cursor, and VS Code.",
   "license": "MIT",
@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.5.0",
-    "voxpond": "^0.1.1"
+    "voxpond": "^0.1.2"
   },
   "keywords": [
     "mcp",

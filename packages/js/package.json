@@ -1,6 +1,6 @@
 {
   "name": "voxpond",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "TypeScript client for the Voxpond API: reviews, comments, details, and prices from Google Maps, Shopee, Lazada, Booking.com, Agoda, TikTok, Instagram, and more as JSON.",
   "license": "MIT",
   "type": "module",

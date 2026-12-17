@@ -18,7 +18,7 @@ import type {
   Result
 } from './types.js'
 
-export const VERSION = '0.1.1'
+export const VERSION = '0.1.2'
 export const DEFAULT_BASE_URL = 'https://voxpond.com'
 
 export type QueryValue = string | number | boolean | null | undefined

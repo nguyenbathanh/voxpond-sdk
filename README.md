@@ -4,9 +4,9 @@
 
 | Package | Install | What it is |
 | --- | --- | --- |
-| [`voxpond`](packages/js) (npm) | `npm install voxpond` | TypeScript and JavaScript client |
-| [`voxpond`](python) (PyPI) | `pip install voxpond` | Python client |
-| [`voxpond-mcp`](packages/mcp) (npm) | `npx -y voxpond-mcp` | MCP server for Claude, Cursor, VS Code, and other MCP clients |
+| [`voxpond`](packages/js) ([npm](https://www.npmjs.com/package/voxpond)) | `npm install voxpond` | TypeScript and JavaScript client |
+| [`voxpond`](python) ([PyPI](https://pypi.org/project/voxpond/)) | `pip install voxpond` | Python client |
+| [`voxpond-mcp`](packages/mcp) ([npm](https://www.npmjs.com/package/voxpond-mcp)) | `npx -y voxpond-mcp` | MCP server for Claude, Cursor, VS Code, and other MCP clients |
 | [Postman collection](postman) | Import the JSON file | Every endpoint, ready to send |
 | [Examples](examples) | Copy and run | Quickstarts in 10 languages, CSV export, review monitoring |
 

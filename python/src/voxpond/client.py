@@ -11,7 +11,7 @@ import httpx
 from .catalog import OPERATIONS, PROVIDERS, find_operation
 from .errors import VoxpondError
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 DEFAULT_BASE_URL = "https://voxpond.com"
 
 
